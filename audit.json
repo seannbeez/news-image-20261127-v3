@@ -6,9 +6,10 @@
     "MSF Gaza clinic strike: 2 dead"
   ],
   "also_rendered": 8,
+  "art_band_px": 64,
   "edition_closed_utc": "23:00",
-  "entry_bytes": 183786,
-  "entry_sha256": "d50bebf1ab60933cb356d7a32589742dd9c0022e231318107ae4f1a4130e3763",
+  "entry_bytes": 183828,
+  "entry_sha256": "7dd5c2145a11e1cdc06ffaef8bcfed858454e2d54a0500d7b608fe36434194f5",
   "fields": 9,
   "hero_head_px": 40,
   "medium_body_px": 22,
@@ -32,10 +33,11 @@
     "Western Europe"
   ],
   "regions": 8,
+  "stat_caption_px": 20,
   "stat_number_px": 44,
   "stories_data": 21,
   "stories_rendered": 17,
   "text_boxes": 53,
-  "thumb_sha256": "bd609986286c246e23be769ab6e0967916083d8be93f73ea22f4265befe69d12",
+  "thumb_sha256": "6c8645703ac3b0e70de949f82358f3944976efec8bb20dd1f931ad8fa54b17d6",
   "timeline": "dropped (cut 1)"
 }

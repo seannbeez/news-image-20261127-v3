@@ -86,8 +86,13 @@ def main():
         fail("medium body %r px < 22" % audit["medium_body_px"])
     if audit["stat_number_px"] < 44:
         fail("stat number %r px < 44" % audit["stat_number_px"])
+    if audit.get("stat_caption_px", 0) < 20:
+        fail("stat caption %r px < 20" % audit.get("stat_caption_px"))
+    if audit.get("art_band_px", 0) < 56:
+        fail("hero art band %r px < 56" % audit.get("art_band_px"))
     ok("counts: 21 in data, 17 rendered, 8 regions, 8 ALSO, 6 numbers, "
-       "fonts 40/30/22/44")
+       "fonts 40/30/22/44, captions 20, art band %d"
+       % audit.get("art_band_px", 0))
 
     # 4. Text boxes: inside canvas, no overlap (re-render validates).
     import build as bmod

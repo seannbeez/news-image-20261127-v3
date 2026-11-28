@@ -99,7 +99,7 @@ STORIES = [
     {"n": 16, "kind": "also", "region": "East Asia", "field": "Geopolitics",
      "status": "C", "head": "Kim vows nuclear arms"},
     {"n": 17, "kind": "also", "region": "Africa", "field": "Law",
-     "status": "C", "head": "Shakahola: 123 guilty"},
+     "status": "C", "head": "Shakahola, Kenya: 123 guilty"},
     {"n": 18, "kind": "also", "region": "Africa", "field": "Health",
      "status": "C", "head": "HIV jab reaches Africa"},
     {"n": 19, "kind": "also", "region": "Western Europe",
@@ -116,12 +116,12 @@ STORIES = [
 ALSO_KEEP = 8
 
 NUMBERS = [
-    ("800,000+", "WITHOUT POWER, US STORM"),
-    ("77,000", "UK NET MIGRATION"),
-    ("65", "NZ COALITION SEATS, 1 SHORT"),
-    ("4.2%", "CSI300 RISE, 27 NOV"),
-    ("123", "SHAKAHOLA GUILTY COUNTS"),
-    ("15%", "STAR 50 RISE, 27 NOV"),
+    ("800,000+", "WITHOUT POWER"),
+    ("77,000", "UK MIGRATION"),
+    ("65", "SEATS, 1 SHORT"),
+    ("4.2%", "CSI300 RISE"),
+    ("123", "SHAKAHOLA, KENYA"),
+    ("15%", "STAR 50 RISE"),
 ]
 
 STATUS_TEXT = {"C": "CONFIRMED", "R": "REPORTED", "L": "CLAIM"}
@@ -142,12 +142,12 @@ FOOTER_SOURCES = ("Sources: Elections NZ, Xinhua, Reuters, AP, ONS, ICC, "
 # fits in 290 px. Widths below give inners 330 / 290 / 314.
 HERO_W = [346, 306, 330]
 HERO_GAP = 9
-ART_H = 32
+ART_H = 64
 BADGE_H = 15
 MED_GAP = 8
-MED_ROW_GAP = 5
-SECTION_GAP = 3
-HERO_H = 236
+MED_ROW_GAP = 4
+SECTION_GAP = 2
+HERO_H = 264
 MAX_Y = 1016
 
 
@@ -244,40 +244,49 @@ def counts(rendered):
 
 def art_ballot(sh, x0, x1, y, h):
     """Ballot box, centred in the free band region: white paper, red
-    check, navy slot at the bottom of the band."""
+    check, navy slot at the bottom of the band. Scaled to the band
+    height so the motif fills the taller band."""
     sh.d.rectangle([x0, y, x1, y + h], fill=LIGHT_BLUE)
     cx = (x0 + x1) // 2
-    sh.d.polygon([(cx - 22, y + 4), (cx + 22, y + 4), (cx + 18, y + 22),
-                  (cx - 18, y + 22)], fill=WHITE, outline=NAVY)
-    sh.d.line([(cx - 14, y + 13), (cx - 4, y + 19), (cx + 14, y + 7)],
-              fill=TERRA, width=4)
-    sh.d.rectangle([x0, y + h - 5, x1, y + h], fill=NAVY)
+    top = y + 8
+    bot = y + h - 8
+    sh.d.polygon([(cx - 30, top), (cx + 30, top), (cx + 24, bot),
+                  (cx - 24, bot)], fill=WHITE, outline=NAVY)
+    sh.d.line([(cx - 20, top + 22), (cx - 6, top + 32),
+               (cx + 20, top + 12)], fill=TERRA, width=5)
+    sh.d.rectangle([x0, y + h - 6, x1, y + h], fill=NAVY)
 
 
 def art_ship(sh, x0, x1, y, h):
     """Blockade runner, centred in the free band region: navy hull,
-    terra/gold containers, red prohibition ring at the right."""
+    terra/gold containers, red prohibition ring at the right. Scaled
+    to the band height so the motif fills the taller band."""
     sh.d.rectangle([x0, y, x1, y + h], fill=LIGHT_GOLD)
     cx = (x0 + x1) // 2
-    sh.d.polygon([(cx - 62, y + 16), (cx + 62, y + 16),
-                  (cx + 48, y + 27), (cx - 48, y + 27)], fill=NAVY)
-    sh.d.rectangle([cx - 56, y + 5, cx - 28, y + 16], fill=TERRA)
-    sh.d.rectangle([cx - 24, y + 5, cx + 4, y + 16], fill=GOLD)
-    sh.d.rectangle([cx + 8, y + 5, cx + 36, y + 16], fill=NAVY)
-    sh.d.ellipse([x1 - 30, y + 2, x1 - 4, y + 28], outline=TERRA, width=3)
-    sh.d.line([(x1 - 25, y + 7), (x1 - 9, y + 23)], fill=TERRA, width=3)
+    hull_y = y + h - 22
+    sh.d.polygon([(cx - 62, hull_y), (cx + 62, hull_y),
+                  (cx + 48, y + h - 8), (cx - 48, y + h - 8)], fill=NAVY)
+    sh.d.rectangle([cx - 56, y + 10, cx - 28, hull_y], fill=TERRA)
+    sh.d.rectangle([cx - 24, y + 10, cx + 4, hull_y], fill=GOLD)
+    sh.d.rectangle([cx + 8, y + 10, cx + 36, hull_y], fill=NAVY)
+    sh.d.ellipse([x1 - 36, y + 6, x1 - 6, y + h - 6], outline=TERRA,
+                 width=4)
+    sh.d.line([(x1 - 30, y + 12), (x1 - 12, y + h - 12)], fill=TERRA,
+              width=4)
 
 
 def art_chart(sh, x0, x1, y, h):
     """Rising market, centred in the free band region: three bars and
-    a navy arrow."""
+    a navy arrow. Scaled to the band height so the motif fills the
+    taller band."""
     sh.d.rectangle([x0, y, x1, y + h], fill=LIGHT_GREEN)
     cx = (x0 + x1) // 2
-    sh.d.rectangle([cx - 46, y + 20, cx - 28, y + 28], fill=NAVY)
-    sh.d.rectangle([cx - 20, y + 13, cx - 2, y + 28], fill=TERRA)
-    sh.d.rectangle([cx + 6, y + 6, cx + 24, y + 28], fill=GOLD)
-    sh.d.line([(cx - 52, y + 22), (cx - 10, y + 12), (cx + 46, y + 4)],
-              fill=NAVY, width=3)
+    base = y + h - 8
+    sh.d.rectangle([cx - 46, base - 16, cx - 28, base], fill=NAVY)
+    sh.d.rectangle([cx - 20, base - 28, cx - 2, base], fill=TERRA)
+    sh.d.rectangle([cx + 6, base - 42, cx + 24, base], fill=GOLD)
+    sh.d.line([(cx - 52, base - 12), (cx - 10, base - 24),
+               (cx + 46, base - 40)], fill=NAVY, width=4)
 
 
 ART = [art_ballot, art_ship, art_chart]
@@ -305,17 +314,19 @@ def render():
     sub = "%d STORIES \u00b7 %d REGIONS \u00b7 ALL FROM THIS DATE" % (
         info["stories"], info["regions"])
     sh.text_block(MX, y, CW, "FRIDAY 27 NOVEMBER 2026",
-                  font(SERIF_B, 44), NAVY, 45, 1, align="center")
-    y += 45 + 2
-    sh.text_block(MX, y, CW, sub, font(SERIF_I, 18), TERRA, 20, 1,
+                  font(SERIF_B, 44), NAVY, 43, 1, align="center")
+    y += 43 + 1
+    sh.text_block(MX, y, CW, sub, font(SERIF_I, 18), TERRA, 18, 1,
                   align="center")
-    y += 20 + 4
+    y += 18 + 2
     y += SECTION_GAP
 
     # Stat strip: variable-width slots so the widest number fits at
-    # 44 px and every caption wraps to at most 2 lines at 16 px.
+    # 44 px and every caption wraps to at most 2 lines at 20 px.
+    # Revision: captions raised 16 -> 20 px (Criterion 3: the numbers
+    # need readable captions at 300 px); the strip grows 90 -> 100 px.
     num_fnt = font(SANS_B, 44)
-    cap_fnt = font(SANS_R, 16)
+    cap_fnt = font(SANS_R, 20)
     base = []
     for val, _lab in NUMBERS:
         base.append(max(int(d.textlength(val, font=num_fnt)) + 10, 150))
@@ -323,16 +334,16 @@ def render():
     assert slack >= 0, "stat slots do not fit: slack %d" % slack
     slots = [b + slack // 6 for b in base]
     slots[0] += slack - 6 * (slack // 6)
-    d.rectangle([MX, y, MX + CW, y + 90], fill=NAVY)
+    d.rectangle([MX, y, MX + CW, y + 100], fill=NAVY)
     sx = MX
     for i, (val, lab) in enumerate(NUMBERS):
         sw = slots[i]
         sh.text_block(sx, y + 4, sw, val, num_fnt, WHITE, 46, 1,
                       align="center")
-        sh.text_block(sx, y + 52, sw, lab, cap_fnt, (220, 225, 235), 18, 2,
+        sh.text_block(sx, y + 52, sw, lab, cap_fnt, (220, 225, 235), 22, 2,
                       align="center")
         sx += sw + 4
-    y += 90 + SECTION_GAP
+    y += 100 + SECTION_GAP
 
     # Heroes: one row, unequal widths so the longest headline (NZ)
     # still wraps to at most 4 lines at 40 px. Badge pill sits on the
@@ -351,19 +362,22 @@ def render():
         bw = sh.badge_width(s["status"])
         ART[i](sh, hx + 8 + bw + 8, hx + hw - 8, band_y, ART_H)
         sh.badge(hx + 8, band_y + (ART_H - BADGE_H) // 2, s["status"])
-        by = hy + 1 + ART_H + 6
+        by = hy + 1 + ART_H + 5
         hh = sh.text_block(hx + 8, by, hw - 16, s["head"],
                            font(SANS_B, 40), INK, 41, 4)
         sub_line = pick_one_line(d, s["sub"], font(SANS_R, 22), hw - 16)
         sh.text_block(hx + 8, by + hh + 3, hw - 16, sub_line,
-                      font(SANS_R, 22), INK, 24, 1)
-        hero_h = max(hero_h, 1 + ART_H + 6 + hh + 3 + 24 + 6)
+                      font(SANS_R, 22), INK, 23, 1)
+        hero_h = max(hero_h, 1 + ART_H + 5 + hh + 3 + 23 + 4)
     assert hero_h <= HERO_H, "hero height %d > %d" % (hero_h, HERO_H)
     y += HERO_H + SECTION_GAP
 
-    # Medium cards: 2 columns x 3 rows, 12 px padding inside.
+    # Medium cards: 2 columns x 3 rows, 12 px padding on top/sides.
+    # Revision: bottom padding 12 -> 6 px (the spare bottom headroom)
+    # to fund the taller stat strip and hero art band; the content
+    # inset on top/left/right stays 12 px.
     mw = (CW - MED_GAP) // 2
-    mh = 12 + BADGE_H + 3 + 2 * 34 + 3 + 23 + 12
+    mh = 12 + BADGE_H + 3 + 2 * 34 + 3 + 23 + 6
     for r in range(3):
         for c in range(2):
             s = medium[r * 2 + c]
@@ -382,8 +396,8 @@ def render():
     ax = MX
     col_w = (CW - MED_GAP) // 2
     sh.text_block(ax, y, CW, "ALSO ON 27 NOVEMBER", font(SANS_B, 18),
-                  NAVY, 19, 1)
-    y += 19 + 3
+                  NAVY, 18, 1)
+    y += 18 + 2
     for ci in range(2):
         col = also[ci * 4:(ci + 1) * 4]
         cx = ax + ci * (col_w + MED_GAP)
@@ -398,10 +412,10 @@ def render():
     # Footer: date check, legend (exactly as the badges), sources.
     sh.text_block(MX, y, CW, FOOTER_DATE_CHECK, font(SANS_R, 16), MUTED,
                   18, 1, align="center")
-    y += 18 + 2
+    y += 18 + 1
     sh.text_block(MX, y, CW, FOOTER_LEGEND, font(SANS_B, 16), NAVY, 18, 1,
                   align="center")
-    y += 18 + 2
+    y += 18 + 1
     sh.text_block(MX, y, CW, FOOTER_SOURCES, font(SANS_R, 14), MUTED,
                   16, 1, align="center")
     y += 16
@@ -439,6 +453,8 @@ def main():
         "medium_head_px": 30,
         "medium_body_px": 22,
         "stat_number_px": 44,
+        "stat_caption_px": 20,
+        "art_band_px": ART_H,
         "edition_closed_utc": "23:00",
     }
     with open(os.path.join(HERE, "audit.json"), "w") as f:
