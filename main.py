@@ -4,6 +4,7 @@ Standard library only. No network, no clock, no randomness. The output
 is always byte-identical to the vendored entry.png in this repository.
 """
 
+# V3 polish pass: this entrypoint now serves the reworked sheet, whose stat captions grew clearer and whose hero pictures stand taller.
 import os
 import shutil
 import sys
